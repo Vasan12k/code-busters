@@ -1,0 +1,84 @@
+# A/P/S Studio — portfolio (4 standalone static sites)
+
+Plain HTML, CSS and JavaScript. No build step, no dependencies, no backend, no keys.
+
+| Folder | What it is | Accent |
+|---|---|---|
+| `hub/` | Team site: services, payments, more services, team, what we did, products, contact | `#C8F25A` signal lime |
+| `abishake/` | Abishake's personal portfolio (Full-Stack · AI & Web3) | `#6EA8FF` electric blue |
+| `prabhagaran/` | Prabhagaran's personal portfolio (Full-Stack · MERN & Web3) | `#B08CFF` iris |
+| `srinivasan/` | Srinivasan's personal portfolio (Cybersecurity & Secure Engineering) | `#3EE0B0` teal |
+| `_design/` | Masters: `tokens.css`, `styles.css`, `app.js`, `sync-tokens.ps1` | — |
+
+Each of the four project folders is self-contained and can be uploaded to any static host on its own.
+
+## Preview locally
+
+From the `portfolio/` folder (so the relative links between hub and sub-sites work):
+
+```powershell
+cd portfolio
+python -m http.server 8080
+```
+
+- Hub: <http://localhost:8080/hub/>
+- Abishake: <http://localhost:8080/abishake/>
+- Prabhagaran: <http://localhost:8080/prabhagaran/>
+- Srinivasan: <http://localhost:8080/srinivasan/>
+
+Or use `npx serve portfolio` if Python is not available. Opening `index.html` directly also works, but a local server is needed for the GitHub fetches in some browsers.
+
+## Editing content
+
+Everything editable lives in one file per project: `data.js`.
+
+- **Products** (`products`): which repos appear, their display name, category (`web` / `ai` / `web3` / `security`), a one-line blurb and stack tags. Products are fetched live from the public GitHub API in the visitor's browser; `snapshot` is the offline fallback captured from the API. Live data wins when reachable.
+- **README screenshots**: the product carousel automatically pulls the first raster images from each repo's `README.md` (badges are filtered out). To force specific images, add `media: [{ "url": "https://...", "alt": "..." }]` to a product entry.
+- **Case studies** (`hub/data.js` → `cases`): IQ3 and PW. Fill `challenge`, `built`, `result`, `stack` and `link`. Empty rows show "Details coming soon." on the page.
+- **Approach / Highlights** (sub-sites): 3 cards each in `data.js`.
+- **Links**: change `hubUrl` / `personUrls` to override the default relative links (`../hub/`, `../abishake/`, …) once a project is hosted on a different domain.
+
+### Content still to supply (marked `TODO(content)` in the HTML / `data.js`)
+
+1. **IQ3 and PW details** — brief, what you built, result, stack, live link (`hub/data.js` → `cases`).
+2. **Srinivasan's bio, role line and location** — currently drafted from his public repos (his GitHub bio is still the default template); send the real lines.
+3. **Emails / preferred contact** for Abishake and Srinivasan — buttons currently point to LinkedIn.
+4. **Confirm the featured repo picks** in each `data.js`.
+5. **Confirm the wordmark** `Abishake · Prabhagaran · Srinivasan` and short mark `A/P/S`.
+
+## Design system changes
+
+`DESIGN.md` in the workspace root is the source of truth. Edit tokens in `portfolio/_design/tokens.css` (and the matching section of `DESIGN.md`), then run:
+
+```powershell
+pwsh portfolio/_design/sync-tokens.ps1
+```
+
+That copies `tokens.css`, `styles.css` and `app.js` into all four project folders. Never edit the copies directly.
+
+## Deploying each project
+
+Any static host works; no configuration or build command is needed.
+
+- **Netlify / Cloudflare Pages / Vercel**: drag-and-drop the project folder (e.g. `portfolio/hub`) as a static site.
+- **GitHub Pages**: push the contents of a project folder to a repository and enable Pages on the main branch.
+
+Once hosted, put each URL into `personUrls` in `hub/data.js`:
+
+```js
+personUrls: {
+  abishake: "https://…",
+  prabhagaran: "https://…",
+  srinivasan: "https://…"
+}
+```
+
+and put the hub URL into `hubUrl` in each sub-site's `data.js`. Relative links keep working when the folders are hosted side by side.
+
+## How the GitHub integration works
+
+- Profile data (avatar, repository count, followers): `api.github.com/users/{login}` — cached in `sessionStorage` for 30 minutes.
+- Repo data (description, language, stars, topics, homepage, updated date): `api.github.com/repos/{owner}/{repo}` — cached 30 minutes. Unauthenticated GitHub allows 60 requests/hour per IP, so the page shows the baked snapshot instantly and upgrades to live data when the API answers. Before spending any calls it checks the free `api.github.com/rate_limit` endpoint; if the shared IP has no quota left it makes no API requests at all, nothing breaks, and the status pill reads "Showing saved snapshot — GitHub is busy right now".
+- README images: `raw.githubusercontent.com/{owner}/{repo}/HEAD/README.md` — no API rate limit. Badge/logo URLs are filtered out; only the first four raster images are used.
+- Live-site preview: WordPress mShots (`s.wordpress.com/mshots/v1/...`) for repos with a homepage, then the GitHub Open Graph card as the always-available slide, then a monogram tile if every image fails. Projects without a README set `skipReadme: true` in `data.js` so no request is made.
+- All fetched text is inserted as plain text (never HTML), and image/demo links are restricted to `https` (demo links may be `http`). No personal access token, no secrets, no LLM.
