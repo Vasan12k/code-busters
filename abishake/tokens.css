@@ -1,42 +1,41 @@
 /* ==========================================================================
    A/P/S Studio — Design tokens
-   Generated from /DESIGN.md ("Dark Editorial Tech"). Do not edit copies;
+   Generated from /DESIGN.md ("Bold Brand Agency"). Do not edit copies;
    edit this master and run sync-tokens.ps1.
    ========================================================================== */
 
-:root {
-  /* Color — neutrals */
-  --color-bg: #08090B;
-  --color-surface: #101216;
-  --color-surface-raised: #161A20;
-  --color-border: #232833;
-  --color-border-strong: #343C4A;
-  --color-text: #F4F6F8;
-  --color-text-muted: #A3ACBA;
-  --color-text-subtle: #6E7785;
+:root,
+.band--paper {
+  /* Color — core palette */
+  --color-paper: #FFFFFF;
+  --color-ink: #0A0A0A;
+  --color-ink-soft: #161616;
+  --color-ink-raised: #1F1F1F;
+  --color-muted: #5C5C5C;
+  --color-muted-invert: #B3B3B3;
+
+  /* Color — neon marker palette */
+  --color-neon-magenta: #FF2BD6;
+  --color-neon-orange: #FF5A1F;
+  --color-neon-yellow: #F2E33D;
+  --color-neon-lime: #B7FF3C;
 
   /* Color — status */
-  --color-success: #6EE7A8;
-  --color-warning: #FFC857;
-  --color-danger: #FF7A7A;
+  --color-success: #1E9E6A;
+  --color-warning: #D97706;
+  --color-danger: #D92D20;
 
   /* Color — accent variants (only permitted per-site variation) */
-  --color-accent-default: #C8F25A;
-  --color-accent-abishake: #6EA8FF;
-  --color-accent-prabhagaran: #B08CFF;
-  --color-accent-srinivasan: #3EE0B0;
-
-  /* Active accent (hub default; body.theme-* overrides) */
-  --color-accent: var(--color-accent-default);
-  --color-accent-ink: #08090B;
-  --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
-  --color-accent-line: color-mix(in srgb, var(--color-accent) 38%, transparent);
-  --color-accent-glow: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  --color-accent-default: #FF2BD6;
+  --color-accent-abishake: #5B9DFF;
+  --color-accent-prabhagaran: #9B6BFF;
+  --color-accent-srinivasan: #2FD9A6;
 
   /* Typography */
-  --font-display: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter Tight", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --font-marker: "Permanent Marker", "Segoe Script", "Comic Sans MS", cursive;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -46,14 +45,16 @@
   --text-2xl: 1.5rem;
   --text-3xl: 2rem;
   --text-4xl: 2.5rem;
-  --text-5xl: clamp(2.5rem, 6vw, 3.5rem);
-  --text-hero: clamp(3rem, 8vw, 5.5rem);
+  --text-5xl: clamp(2.1rem, 5.4vw, 4.75rem);
+  --text-statement: clamp(2.2rem, 6.2vw, 5.75rem);
+  --text-hero: clamp(2.6rem, 8.2vw, 7rem);
+  --text-footer: clamp(2.4rem, 7.5vw, 6.5rem);
 
-  --leading-tight: 0.95;
+  --leading-tight: 0.9;
   --leading-snug: 1.2;
   --leading-normal: 1.6;
-  --tracking-tight: -0.03em;
-  --tracking-wide: 0.12em;
+  --tracking-tight: -0.035em;
+  --tracking-wide: 0.1em;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -67,33 +68,69 @@
   --space-16: 4rem;
   --space-24: 6rem;
   --space-32: 8rem;
-  --section-y: clamp(4rem, 10vw, 8rem);
+  --section-y: clamp(4.5rem, 8.5vw, 8rem);
 
   /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-full: 999px;
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.7);
-  --shadow-glow: 0 0 0 1px var(--color-accent-line), 0 18px 48px -18px var(--color-accent-glow);
+  --shadow-card: 0 1px 0 rgba(10, 10, 10, 0.03), 0 18px 40px -26px rgba(10, 10, 10, 0.35);
+  --shadow-float: 0 30px 60px -28px rgba(0, 0, 0, 0.5);
 
   /* Layout */
-  --container: 1200px;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --nav-h: 72px;
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --nav-h: 64px;
+  --nav-offset: 6rem;
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 200ms;
+  --marquee-dur: 40s;
+  --marquee-gap: var(--space-6);
 
   /* Layers */
-  --z-nav: 50;
+  --z-nav: 70;
   --z-menu: 60;
+
+  /* Own marker scribble stroke (masked and tinted by --marker) */
+  --scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 28' preserveAspectRatio='none'%3E%3Cpath d='M6 17C48 7 92 21 138 12c42-8 86 10 156 1' fill='none' stroke='%23000' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M14 23c60-9 130 4 200-5' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  /* Band context — paper is the default */
+  --surface: var(--color-paper);
+  --on-surface: var(--color-ink);
+  --on-surface-muted: var(--color-muted);
+  --line: rgba(10, 10, 10, 0.14);
+  --line-strong: rgba(10, 10, 10, 0.3);
+  --card-bg: var(--color-paper);
+  --card-fg: var(--color-ink);
+  --card-muted: var(--color-muted);
+  --card-line: rgba(10, 10, 10, 0.14);
+  --focus: var(--color-ink);
 }
 
-/* Person accent themes — the only allowed per-site variation */
+/* Band contexts */
+.band--ink {
+  --surface: var(--color-ink);
+  --on-surface: var(--color-paper);
+  --on-surface-muted: var(--color-muted-invert);
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.34);
+  --card-bg: var(--color-ink-soft);
+  --card-fg: var(--color-paper);
+  --card-muted: var(--color-muted-invert);
+  --card-line: rgba(255, 255, 255, 0.2);
+  --focus: var(--color-neon-lime);
+}
+
+/* Active accent — root default; body.theme-* overrides per site (never re-declare inside .band--*) */
+:root { --color-accent: var(--color-accent-default); }
+body.page-hub { --color-accent: var(--color-accent-default); }
 body.theme-abishake { --color-accent: var(--color-accent-abishake); }
 body.theme-prabhagaran { --color-accent: var(--color-accent-prabhagaran); }
 body.theme-srinivasan { --color-accent: var(--color-accent-srinivasan); }

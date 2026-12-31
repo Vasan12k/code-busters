@@ -698,36 +698,83 @@
       var link = safeUrl(c.link, true);
       if (link) foot.appendChild(el('a', { class: 'card-link', href: link, target: '_blank', rel: 'noopener noreferrer', text: 'Visit live project ↗' }));
 
+      /* Screenshot strip: curated images from data.js, or a labelled placeholder tile */
+      var shots = el('div', { class: 'case-shots' });
+      var images = Array.isArray(c.images) ? c.images : [];
+      var added = 0;
+      images.forEach(function (m) {
+        var raw = typeof m === 'string' ? m : (m && m.url);
+        var url = safeUrl(raw, false);
+        if (!url) return;
+        var alt = (m && m.alt) || ((c.name || 'Case study') + ' screenshot ' + (added + 1));
+        var img = el('img', { src: url, alt: alt, loading: 'lazy', decoding: 'async' });
+        shots.appendChild(el('figure', { class: 'case-shot' }, [img]));
+        added += 1;
+      });
+      if (!added) {
+        shots.appendChild(el('div', { class: 'case-shot case-shot--placeholder' }, [
+          el('span', { text: '[ Screenshots coming soon ]' })
+        ]));
+      }
+
       var card = el('article', { class: 'card case-card' }, [
-        el('div', { class: 'case-top' }, [
-          el('span', { class: 'case-tag', text: c.tag || ('Case study ' + String(i + 1).padStart(2, '0')) })
+        el('div', { class: 'case-main' }, [
+          el('div', { class: 'case-top' }, [
+            el('span', { class: 'case-tag', text: c.tag || ('Case study ' + String(i + 1).padStart(2, '0')) })
+          ]),
+          el('h3', { class: 'case-name', text: c.name || 'Untitled project' }),
+          el('p', { class: 'case-summary', text: c.summary || 'Project write-up in progress.' }),
+          chips,
+          foot
         ]),
-        el('h3', { class: 'case-name', text: c.name || 'Untitled project' }),
-        el('p', { class: 'case-summary', text: c.summary || 'Project write-up in progress.' }),
-        rowsBox,
-        chips,
-        foot
+        el('div', { class: 'case-detail' }, [shots, rowsBox])
       ]);
       wrap.appendChild(card);
       registerReveal(card);
     });
   }
 
-  /* ---------- Approach / highlights cards (sub-sites, content in data.js) ---------- */
+  /* ---------- Approach (stacked colour cards) / highlights (marquee) ---------- */
+  var APPROACH_TONES = ['magenta', 'orange', 'yellow', 'white'];
+  var HIGHLIGHT_TONES = ['paper', 'yellow', 'ink'];
+
   function renderInfoCards(selector, list, kind) {
     var wrap = $(selector);
     if (!wrap) return;
     var items = Array.isArray(list) ? list : [];
     wrap.textContent = '';
     items.forEach(function (it, i) {
-      var head = kind === 'highlights'
-        ? el('span', { class: 'info-tag', text: it.tag || 'Highlight' })
-        : el('span', { class: 'info-index', text: String(i + 1).padStart(2, '0') });
-      wrap.appendChild(el('article', { class: 'card info-card' }, [
-        head,
+      if (kind === 'highlights') {
+        var hTone = HIGHLIGHT_TONES[i % HIGHLIGHT_TONES.length];
+        wrap.appendChild(el('article', { class: 'card info-card highlight-card highlight-card--' + hTone }, [
+          el('span', { class: 'info-tag', text: it.tag || 'Highlight' }),
+          el('h3', { text: it.title || '' }),
+          el('p', { text: it.detail || it.text || '' })
+        ]));
+        return;
+      }
+      var aTone = APPROACH_TONES[i % APPROACH_TONES.length];
+      wrap.appendChild(el('article', { class: 'card info-card stack-card stack-card--' + aTone }, [
+        el('span', { class: 'info-index', text: String(i + 1).padStart(2, '0') }),
         el('h3', { text: it.title || '' }),
         el('p', { text: it.detail || it.text || '' })
       ]));
+    });
+  }
+
+  /* ---------- Marquees: clone the item set once for a seamless loop ---------- */
+  function initMarquees() {
+    $$('[data-marquee-track]').forEach(function (track) {
+      if (track.getAttribute('data-marquee-ready') === 'true') return;
+      var items = Array.prototype.slice.call(track.children);
+      if (!items.length) return;
+      items.forEach(function (item) {
+        var clone = item.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        $$('[id]', clone).forEach(function (n) { n.removeAttribute('id'); });
+        track.appendChild(clone);
+      });
+      track.setAttribute('data-marquee-ready', 'true');
     });
   }
 
@@ -765,6 +812,7 @@
     renderCases();
     renderInfoCards('#approach-grid', DATA.approach, 'approach');
     renderInfoCards('#highlights-grid', DATA.highlights, 'highlights');
+    initMarquees();       /* after dynamic cards exist: duplicates tracks for seamless loops */
     initProducts();       /* claims API budget first: product metadata before profile stats */
     initProfileFetches();
   }

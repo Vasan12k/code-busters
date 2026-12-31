@@ -1,16 +1,16 @@
 # A/P/S Studio — portfolio (4 standalone static sites)
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies, no backend, no keys.
+Plain HTML, CSS and JavaScript. No build step, no dependencies, no backend, no keys. Designed in the **Bold Brand Agency** language: alternating white/black full-bleed bands, giant uppercase display type, neon marker highlights, marquees and sticky-stacked colour cards.
 
 | Folder | What it is | Accent |
 |---|---|---|
-| `hub/` | Team site: services, payments, more services, team, what we did, products, contact | `#C8F25A` signal lime |
-| `abishake/` | Abishake's personal portfolio (Full-Stack · AI & Web3) | `#6EA8FF` electric blue |
-| `prabhagaran/` | Prabhagaran's personal portfolio (Full-Stack · MERN & Web3) | `#B08CFF` iris |
-| `srinivasan/` | Srinivasan's personal portfolio (Cybersecurity & Secure Engineering) | `#3EE0B0` teal |
+| `hub/` | Team site: hero, showcase (tiles, statement, stats, stack marquee), work, services + payments, products, team, principles, contact footer | `#FF2BD6` neon magenta |
+| `abishake/` | Abishake's personal portfolio (Full-Stack · AI & Web3) | `#5B9DFF` blue |
+| `prabhagaran/` | Prabhagaran's personal portfolio (Full-Stack · MERN & Web3) | `#9B6BFF` violet |
+| `srinivasan/` | Srinivasan's personal portfolio (Cybersecurity & Secure Engineering) | `#2FD9A6` teal |
 | `_design/` | Masters: `tokens.css`, `styles.css`, `app.js`, `sync-tokens.ps1` | — |
 
-Each of the four project folders is self-contained and can be uploaded to any static host on its own.
+Each of the four project folders is self-contained and can be uploaded to any static host on its own. Neon markers (magenta `#FF2BD6`, orange `#FF5A1F`, yellow `#F2E33D`, lime `#B7FF3C`) are shared across all four sites; the accent above tints each site's highlights, focus rings and brand mark.
 
 ## Preview locally
 
@@ -34,8 +34,8 @@ Everything editable lives in one file per project: `data.js`.
 
 - **Products** (`products`): which repos appear, their display name, category (`web` / `ai` / `web3` / `security`), a one-line blurb and stack tags. Products are fetched live from the public GitHub API in the visitor's browser; `snapshot` is the offline fallback captured from the API. Live data wins when reachable.
 - **README screenshots**: the product carousel automatically pulls the first raster images from each repo's `README.md` (badges are filtered out). To force specific images, add `media: [{ "url": "https://...", "alt": "..." }]` to a product entry.
-- **Case studies** (`hub/data.js` → `cases`): IQ3 and PW. Fill `challenge`, `built`, `result`, `stack` and `link`. Empty rows show "Details coming soon." on the page.
-- **Approach / Highlights** (sub-sites): 3 cards each in `data.js`.
+- **Case studies** (`hub/data.js` → `cases`): IQ3 and PW. Fill `challenge`, `built`, `result`, `stack`, `link` and `images: [{ "url": "https://…", "alt": "…" }]`. Empty rows show "Details coming soon." and the screenshot strip shows a "[ Screenshots coming soon ]" placeholder until images are added.
+- **Approach / Highlights** (sub-sites): 3 cards each in `data.js`. Approach cards render as sticky-stacked colour cards; highlight cards render in a marquee (which becomes a static stack on small screens and with reduced motion).
 - **Links**: change `hubUrl` / `personUrls` to override the default relative links (`../hub/`, `../abishake/`, …) once a project is hosted on a different domain.
 
 ### Content still to supply (marked `TODO(content)` in the HTML / `data.js`)
