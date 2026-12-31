@@ -172,7 +172,7 @@ section[id], footer[id], article[id], #top { scroll-margin-top: 5.75rem; }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .brand { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; color: var(--color-ink); flex: none; }
-.brand-logo { display: block; height: 40px; width: auto; aspect-ratio: 362 / 320; }
+.brand-logo { display: block; height: 40px; width: auto; aspect-ratio: 1375 / 1268; }
 .brand:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-xs); }
 .nav-links { display: flex; align-items: center; justify-content: space-evenly; flex: 1 1 auto; gap: 0.1rem; }
 .nav-links a {
@@ -629,10 +629,9 @@ body.menu-open { overflow: hidden; }
 .footer-cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
 .contact-card {
-  --person: var(--color-accent);
   display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem;
   background: var(--card-bg); color: var(--card-fg);
-  border: 1px solid var(--card-line); border-top: 4px solid var(--person); border-radius: var(--radius-lg);
+  border: 1px solid var(--card-line); border-top: 4px solid var(--person, var(--color-accent)); border-radius: var(--radius-lg);
 }
 .contact-card h3 { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; margin-top: 0.35rem; }
 .contact-card .person-role { margin-top: 0; }
@@ -672,7 +671,7 @@ body.menu-open { overflow: hidden; }
   background: var(--color-paper); color: var(--color-ink);
   border-radius: var(--radius-xl);
 }
-.brand-plate__logo { display: block; height: clamp(60px, 8vw, 92px); width: auto; }
+.brand-plate__logo { display: block; height: clamp(72px, 8vw, 104px); width: auto; }
 .brand-plate__copy { flex: 1 1 18rem; max-width: 34rem; }
 .brand-plate__tagline {
   font-family: var(--font-display); font-weight: 800; font-size: clamp(1.125rem, 2vw, 1.5rem);
@@ -691,7 +690,7 @@ body.menu-open { overflow: hidden; }
   color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 .brand-plate__link:hover { text-decoration-color: var(--color-forge-green); text-decoration-thickness: 3px; }
-.brand-plate--compact .brand-plate__logo { height: clamp(48px, 6vw, 64px); }
+.brand-plate--compact .brand-plate__logo { height: clamp(64px, 6vw, 84px); }
 .brand-plate--compact .brand-plate__tagline { font-size: clamp(1rem, 1.6vw, 1.25rem); }
 @media (max-width: 720px) {
   .brand-plate { flex-direction: column; align-items: flex-start; }

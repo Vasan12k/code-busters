@@ -188,7 +188,7 @@
     nodes.forEach(function (n) { revealObserver.observe(n); });
   }
 
-  /* ---------- GitHub profile fetch (avatars + counts), monogram fallback ---------- */
+  /* ---------- GitHub profile fetch (live repo/follower counts; portraits are baked into the HTML) ---------- */
   function applyProfile(login, profile) {
     if (typeof profile.public_repos === 'number') {
       $$('[data-stat-repos="' + login + '"]').forEach(function (n) { n.textContent = String(profile.public_repos); });

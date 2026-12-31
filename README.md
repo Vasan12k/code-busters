@@ -11,9 +11,10 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no backend, no k
 | `prabhagaran/` | Prabhagaran's personal portfolio (Full-Stack · MERN & Web3) | `#9B6BFF` violet |
 | `srinivasan/` | Srinivasan's personal portfolio (Cybersecurity & Secure Engineering) | `#2FD9A6` teal |
 | `_design/` | Masters: `tokens.css`, `styles.css`, `app.js`, `sync-tokens.ps1` | — |
-| `_design/brand/` | FORGE 3 logo masters: `forge3-mark.png` (header), `forge3-logo.png` (full lockup), `forge3-wordmark.png`, `favicon.png`, `apple-touch-icon.png`, `forge3-poster.jpg` | logo navy `#0B1F3A` · green `#06DE34` |
+| `_design/brand/` | FORGE 3 logo masters (from the tall shield/keyhole/circuit logo): `forge3-mark.png` (header), `forge3-logo.png` (full lockup), `forge3-wordmark.png`, `favicon.png`, `apple-touch-icon.png`, `forge3-poster.jpg` | logo navy `#0B1F3A` · green `#06DE34` |
+| `_design/avatars/` | The founders' GitHub portraits, baked locally: `avatar-abishake.jpg`, `avatar-prabhagaran.jpg`, `avatar-srinivasan.jpg` (320×320) | — |
 
-Each of the four project folders is self-contained and can be uploaded to any static host on its own (the brand PNGs are copied into each folder). Neon markers (magenta `#FF2BD6`, orange `#FF5A1F`, yellow `#F2E33D`, lime `#B7FF3C`) are shared across all four sites; the accent above tints each site's highlights, focus rings and person accents.
+Each of the four project folders is self-contained and can be uploaded to any static host on its own (the brand PNGs and avatars are copied into each folder). Neon markers (magenta `#FF2BD6`, orange `#FF5A1F`, yellow `#F2E33D`, lime `#B7FF3C`) are shared across all four sites; the accent above tints each site's highlights, focus rings and person accents.
 
 ## Preview locally
 
@@ -56,7 +57,7 @@ Everything editable lives in one file per project: `data.js`.
 pwsh portfolio/_design/sync-tokens.ps1
 ```
 
-That copies `tokens.css`, `styles.css` and `app.js` plus the brand assets (`forge3-mark.png`, `forge3-logo.png`, `favicon.png`, `apple-touch-icon.png`) from `_design/` and `_design/brand/` into all four project folders. Never edit the copies directly.
+That copies `tokens.css`, `styles.css` and `app.js` plus the brand assets (`forge3-mark.png`, `forge3-logo.png`, `favicon.png`, `apple-touch-icon.png`) from `_design/` and `_design/brand/` and the portraits (`avatar-abishake.jpg`, `avatar-prabhagaran.jpg`, `avatar-srinivasan.jpg`) from `_design/avatars/` into all four project folders. Never edit the copies directly.
 
 To swap the logo later, replace the PNGs in `_design/brand/` (keep the same file names) and re-run the sync script. Brand colours sampled from the logo are `--color-forge-navy: #0B1F3A` and `--color-forge-green: #06DE34`; the green is used only on ink/graphics (the `3` in the footer wordmark, pillar dots) — never as text on white.
 
@@ -81,7 +82,7 @@ and put the hub URL into `hubUrl` in each sub-site's `data.js`. Relative links k
 
 ## How the GitHub integration works
 
-- Profile data (avatar, repository count, followers): `api.github.com/users/{login}` — cached in `sessionStorage` for 30 minutes.
+- Profile data (repository count, followers): `api.github.com/users/{login}` — cached in `sessionStorage` for 30 minutes. Portraits are **not** fetched from the API: the founders' photos are baked into the HTML (`avatar-*.jpg` beside each page) so the team cards, contact cards and profile cards always show the real photo, even when the GitHub API is rate-limited or offline.
 - Repo data (description, language, stars, topics, homepage, updated date): `api.github.com/repos/{owner}/{repo}` — cached 30 minutes. Unauthenticated GitHub allows 60 requests/hour per IP, so the page shows the baked snapshot instantly and upgrades to live data when the API answers. Before spending any calls it checks the free `api.github.com/rate_limit` endpoint; if the shared IP has no quota left it makes no API requests at all, nothing breaks, and the status pill reads "Showing saved snapshot — GitHub is busy right now".
 - README images: `raw.githubusercontent.com/{owner}/{repo}/HEAD/README.md` — no API rate limit. Badge/logo URLs are filtered out; only the first four raster images are used.
 - Live-site preview: WordPress mShots (`s.wordpress.com/mshots/v1/...`) for repos with a homepage, then the GitHub Open Graph card as the always-available slide, then a monogram tile if every image fails. Projects without a README set `skipReadme: true` in `data.js` so no request is made.
