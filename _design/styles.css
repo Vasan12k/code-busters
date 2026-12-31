@@ -162,7 +162,7 @@ section[id], footer[id], article[id], #top { scroll-margin-top: 5.75rem; }
 .site-header .container { max-width: none; width: min(100% - 2 * var(--gutter), 1340px); }
 .nav-inner {
   pointer-events: auto;
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  display: flex; align-items: center; justify-content: space-between; gap: 0;
   min-height: 60px; padding: 0.4rem 0.5rem 0.4rem 1rem;
   background: color-mix(in srgb, var(--color-paper) 94%, transparent);
   color: var(--color-ink);
@@ -174,7 +174,7 @@ section[id], footer[id], article[id], #top { scroll-margin-top: 5.75rem; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; color: var(--color-ink); flex: none; }
 .brand-logo { display: block; height: 40px; width: auto; aspect-ratio: 362 / 320; }
 .brand:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-xs); }
-.nav-links { display: flex; align-items: center; gap: 0.1rem; }
+.nav-links { display: flex; align-items: center; justify-content: space-evenly; flex: 1 1 auto; gap: 0.1rem; }
 .nav-links a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem;
   border-radius: var(--radius-pill); text-decoration: none;
