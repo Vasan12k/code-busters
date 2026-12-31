@@ -1,5 +1,5 @@
 /* ==========================================================================
-   A/P/S Studio — Design tokens
+   FORGE 3 — Design tokens
    Generated from /DESIGN.md ("Bold Brand Agency"). Do not edit copies;
    edit this master and run sync-tokens.ps1.
    ========================================================================== */
@@ -24,6 +24,10 @@
   --color-success: #1E9E6A;
   --color-warning: #D97706;
   --color-danger: #D92D20;
+
+  /* Color — FORGE 3 brand (from the logo; green is for ink/graphics only) */
+  --color-forge-navy: #0B1F3A;
+  --color-forge-green: #06DE34;
 
   /* Color — accent variants (only permitted per-site variation) */
   --color-accent-default: #FF2BD6;

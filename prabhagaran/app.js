@@ -1,5 +1,5 @@
 /* ==========================================================================
-   A/P/S Studio — shared behaviour (master copy in _design/app.js)
+   FORGE 3 — shared behaviour (master copy in _design/app.js)
    Plain ES5-compatible JavaScript, no dependencies, no secrets.
    Handles: navigation, scroll reveal, GitHub profile fetch, product cards
    with README image carousels, filters, case studies, approach/highlights.

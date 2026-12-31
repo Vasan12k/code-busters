@@ -5,6 +5,7 @@ $design = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root = Split-Path -Parent $design
 $projects = @('hub', 'abishake', 'prabhagaran', 'srinivasan')
 $files = @('tokens.css', 'styles.css', 'app.js')
+$brandFiles = @('forge3-mark.png', 'forge3-logo.png', 'favicon.png', 'apple-touch-icon.png')
 
 foreach ($project in $projects) {
     $dest = Join-Path $root $project
@@ -12,6 +13,11 @@ foreach ($project in $projects) {
     foreach ($file in $files) {
         $src = Join-Path $design $file
         if (-not (Test-Path $src)) { throw "Missing master file: $src" }
+        Copy-Item -Path $src -Destination (Join-Path $dest $file) -Force
+    }
+    foreach ($file in $brandFiles) {
+        $src = Join-Path (Join-Path $design 'brand') $file
+        if (-not (Test-Path $src)) { throw "Missing brand asset: $src" }
         Copy-Item -Path $src -Destination (Join-Path $dest $file) -Force
     }
     Write-Host "Synced -> $project"

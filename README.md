@@ -1,6 +1,8 @@
-# A/P/S Studio — portfolio (4 standalone static sites)
+# FORGE 3 — portfolio (4 standalone static sites)
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies, no backend, no keys. Designed in the **Bold Brand Agency** language: alternating white/black full-bleed bands, giant uppercase display type, neon marker highlights, marquees and sticky-stacked colour cards.
+
+**FORGE 3** is the team's studio name — *"We build your website or SaaS, power it with AI, and secure its payments."* The header of every page carries only the FORGE 3 logo mark; the name lives in the giant hub footer wordmark, the brand plate, the hero eyebrows, page titles and footer meta.
 
 | Folder | What it is | Accent |
 |---|---|---|
@@ -9,8 +11,9 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no backend, no k
 | `prabhagaran/` | Prabhagaran's personal portfolio (Full-Stack · MERN & Web3) | `#9B6BFF` violet |
 | `srinivasan/` | Srinivasan's personal portfolio (Cybersecurity & Secure Engineering) | `#2FD9A6` teal |
 | `_design/` | Masters: `tokens.css`, `styles.css`, `app.js`, `sync-tokens.ps1` | — |
+| `_design/brand/` | FORGE 3 logo masters: `forge3-mark.png` (header), `forge3-logo.png` (full lockup), `forge3-wordmark.png`, `favicon.png`, `apple-touch-icon.png`, `forge3-poster.jpg` | logo navy `#0B1F3A` · green `#06DE34` |
 
-Each of the four project folders is self-contained and can be uploaded to any static host on its own. Neon markers (magenta `#FF2BD6`, orange `#FF5A1F`, yellow `#F2E33D`, lime `#B7FF3C`) are shared across all four sites; the accent above tints each site's highlights, focus rings and brand mark.
+Each of the four project folders is self-contained and can be uploaded to any static host on its own (the brand PNGs are copied into each folder). Neon markers (magenta `#FF2BD6`, orange `#FF5A1F`, yellow `#F2E33D`, lime `#B7FF3C`) are shared across all four sites; the accent above tints each site's highlights, focus rings and person accents.
 
 ## Preview locally
 
@@ -44,9 +47,8 @@ Everything editable lives in one file per project: `data.js`.
 2. **Srinivasan's bio, role line and location** — currently drafted from his public repos (his GitHub bio is still the default template); send the real lines.
 3. **Emails / preferred contact** for Abishake and Srinivasan — buttons currently point to LinkedIn.
 4. **Confirm the featured repo picks** in each `data.js`.
-5. **Confirm the wordmark** `Abishake · Prabhagaran · Srinivasan` and short mark `A/P/S`.
 
-## Design system changes
+## Design system & brand assets
 
 `DESIGN.md` in the workspace root is the source of truth. Edit tokens in `portfolio/_design/tokens.css` (and the matching section of `DESIGN.md`), then run:
 
@@ -54,7 +56,9 @@ Everything editable lives in one file per project: `data.js`.
 pwsh portfolio/_design/sync-tokens.ps1
 ```
 
-That copies `tokens.css`, `styles.css` and `app.js` into all four project folders. Never edit the copies directly.
+That copies `tokens.css`, `styles.css` and `app.js` plus the brand assets (`forge3-mark.png`, `forge3-logo.png`, `favicon.png`, `apple-touch-icon.png`) from `_design/` and `_design/brand/` into all four project folders. Never edit the copies directly.
+
+To swap the logo later, replace the PNGs in `_design/brand/` (keep the same file names) and re-run the sync script. Brand colours sampled from the logo are `--color-forge-navy: #0B1F3A` and `--color-forge-green: #06DE34`; the green is used only on ink/graphics (the `3` in the footer wordmark, pillar dots) — never as text on white.
 
 ## Deploying each project
 
